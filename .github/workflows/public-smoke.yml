@@ -18,7 +18,7 @@ jobs:
       - name: Verify the anonymous HTTPS response and original invoice
         run: |
           curl --retry 3 --fail --silent --show-error --max-time 25 "$SITE_URL/" -o "${RUNNER_TEMP}/portal.html"
-          rg -q '<title>Заявка № 853933 · Plazma-Online</title>' "${RUNNER_TEMP}/portal.html"
+          grep -Fq '<title>Заявка № 853933 · Plazma-Online</title>' "${RUNNER_TEMP}/portal.html"
           pdf_type="$(curl --retry 3 --fail --silent --show-error --max-time 25 -w '%{content_type}' "$SITE_URL/materials/invoice-demo.pdf" -o "${RUNNER_TEMP}/invoice-demo.pdf")"
           test "${pdf_type%%;*}" = application/pdf
           cmp public/materials/invoice-demo.pdf "${RUNNER_TEMP}/invoice-demo.pdf"
