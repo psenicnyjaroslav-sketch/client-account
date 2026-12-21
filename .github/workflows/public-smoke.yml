@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
-      SITE_URL: https://plazma-buyer-853933.dreamymyrrh128.chatgpt.site
+      SITE_URL: https://psenicnyjaroslav-sketch.github.io/client-account
     steps:
       - uses: actions/checkout@v4
       - name: Verify the anonymous HTTPS response and original invoice
