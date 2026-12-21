@@ -1,0 +1,25 @@
+name: Public deployment smoke check
+
+on:
+  push:
+    branches: [verify-public]
+
+permissions:
+  contents: read
+
+jobs:
+  public-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      SITE_URL: https://plazma-buyer-853933.dreamymyrrh128.chatgpt.site
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the anonymous HTTPS response and original invoice
+        run: |
+          curl --retry 3 --fail --silent --show-error --max-time 25 "$SITE_URL/" -o "${RUNNER_TEMP}/portal.html"
+          rg -q '<title>Заявка № 853933 · Plazma-Online</title>' "${RUNNER_TEMP}/portal.html"
+          pdf_type="$(curl --retry 3 --fail --silent --show-error --max-time 25 -w '%{content_type}' "$SITE_URL/materials/invoice-demo.pdf" -o "${RUNNER_TEMP}/invoice-demo.pdf")"
+          test "${pdf_type%%;*}" = application/pdf
+          cmp public/materials/invoice-demo.pdf "${RUNNER_TEMP}/invoice-demo.pdf"
+          printf '%s\n' 'Anonymous HTTPS page and byte-identical PDF verified.'
